@@ -4,147 +4,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Moje Portfolio</title>
+<meta name="theme-color" content="#080b14">
+<title>MCSPEED — Portfolio</title>
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
- margin:0;background:#050b13;color:#f4f8fc;
- font-family:Arial,sans-serif;line-height:1.6
-}
-header{
- position:sticky;top:0;background:#07111fee;
- border-bottom:1px solid #16415b;padding:18px 5%;
- z-index:10;display:flex;justify-content:space-between;
- align-items:center;gap:15px;flex-wrap:wrap
-}
-.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
-.logo span,h1 span{color:#00cfff}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none}
-nav a:hover{color:#00cfff}
-.container{width:90%;max-width:1100px;margin:auto}
-.hero{
- min-height:470px;display:grid;
- grid-template-columns:1.1fr .9fr;
- gap:35px;align-items:center;padding:65px 0
-}
-.small{color:#00cfff;letter-spacing:3px;font-weight:bold}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:15px 0}
-.intro{font-size:19px;color:#b9c9d8}
-.visual{
- min-height:280px;border:1px solid #00a8d4;
- border-radius:25px;display:grid;place-items:center;
- background:linear-gradient(145deg,#10334e,#07111d);
- box-shadow:0 0 35px #00cfff22
-}
-.visual strong{font-size:35px;color:#00cfff;letter-spacing:5px}
-.button{
- display:inline-block;padding:12px 22px;margin-top:18px;
- border-radius:10px;background:#00cfff;color:#00121b;
- font-weight:bold;text-decoration:none
-}
-section{padding:45px 0}
-h2{font-size:30px;margin-bottom:22px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{
- background:#0b1927;border:1px solid #17415b;
- border-radius:17px;padding:24px
-}
-.card h3{margin-top:0}
-.card p{color:#b9c9d8}
-.tag{color:#00cfff;font-size:13px;font-weight:bold;letter-spacing:2px}
-footer{
- text-align:center;padding:30px;border-top:1px solid #16415b;
- color:#9eb0c0;margin-top:30px
-}
-@media(max-width:700px){
- header{align-items:flex-start;flex-direction:column}
- nav{gap:12px;font-size:14px}
- .hero{grid-template-columns:1fr;padding:40px 0}
- .visual{min-height:200px}
- .grid{grid-template-columns:1fr}
- section{padding:30px 0}
+body{margin:0;background:#080b14;color:#edf3ff;font-family:Arial,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:10;background:#080b14ee;backdrop-filter:blur(15px);border-bottom:1px solid #202b40;padding:16px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#55c8ff}
+nav{display:flex;gap:24px;font-size:14px;color:#b8c5da}
+nav a:hover{color:#55c8ff}
+.hero{min-height:570px;padding:90px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;background:radial-gradient(ellipse at 80% 40%,#12345b 0,transparent 55%)}
+.tag{color:#55c8ff;font-size:13px;letter-spacing:3px;text-transform:uppercase}
+h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:18px 0}
+h1 span{color:#55c8ff}
+.hero p{color:#aab8cf;max-width:540px;font-size:18px}
+.btn{display:inline-block;margin-top:22px;padding:13px 23px;border-radius:9px;background:#168bd5;color:white;font-weight:bold}
+.hero-img{width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 15px 35px #168bd566)}
+section{padding:75px 8%}
+.section-title{font-size:32px;margin:0 0 12px}
+.sub{color:#9baac1;margin-bottom:32px}
+.about{max-width:800px;color:#bac7da;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#101a2b;border:1px solid #24334d;border-radius:16px;padding:22px;transition:.2s}
+.card:hover{transform:translateY(-5px);border-color:#55c8ff}
+.card img{width:100%;height:155px;object-fit:contain;margin-bottom:15px}
+.card h3{margin:5px 0 8px}
+.card p{color:#aab8cf;font-size:14px}
+.label{display:inline-block;color:#55c8ff;background:#142b45;padding:5px 10px;border-radius:20px;font-size:12px}
+.skills{display:flex;flex-wrap:wrap;gap:12px}
+.skills span{padding:10px 16px;background:#111d30;border:1px solid #293b56;border-radius:9px;color:#c6d6ec}
+.contact{background:linear-gradient(120deg,#102b49,#10182a);border:1px solid #294666;border-radius:18px;padding:35px}
+footer{text-align:center;padding:30px;color:#71819a;border-top:1px solid #202b40;font-size:13px}
+@media(max-width:750px){
+ header{padding:14px 5%;flex-wrap:wrap;gap:12px}
+ nav{width:100%;overflow-x:auto;gap:19px;padding-bottom:5px}
+ .hero{grid-template-columns:1fr;padding:65px 7%;text-align:center}
+ .hero p{margin:auto}
+ .hero-img{max-height:230px}
+ section{padding:55px 7%}
+ .cards{grid-template-columns:1fr}
+ .card img{height:180px}
 }
 </style>
 </head>
 <body>
 
 <header>
- <div class="logo">MC<span>SPEED</span></div>
- <nav>
-  <a href="#start">Start</a>
-  <a href="#about">O mnie</a>
-  <a href="#projects">Projekty</a>
-  <a href="#interests">Zainteresowania</a>
- </nav>
+<a class="logo" href="#start">MCSPEED<span>.</span></a>
+<nav>
+<a href="#start">Start</a>
+<a href="#about">O mnie</a>
+<a href="#projects">Projekty</a>
+<a href="#interests">Zainteresowania</a>
+<a href="#contact">Kontakt</a>
+</nav>
 </header>
 
 <main>
-<div class="container hero" id="start">
- <div>
-  <div class="small">MOJE MIEJSCE W SIECI</div>
-  <h1>Cześć!<br>Witaj na mojej <span>stronie.</span></h1>
-  <p class="intro">
-   To moje portfolio. Znajdziesz tutaj moje projekty,
-   zainteresowania, pomysły i rzeczy, które tworzę.
-  </p>
-  <a class="button" href="#projects">Zobacz projekty</a>
- </div>
- <div class="visual"><strong>PORTFOLIO</strong></div>
+<div class="hero" id="start">
+<div>
+<div class="tag">Moje miejsce w sieci</div>
+<h1>Witaj na<br>mojej <span>stronie.</span></h1>
+<p>Jestem pasjonatem technologii, gier i tworzenia własnych projektów. Tutaj pokazuję, nad czym pracuję i co mnie inspiruje.</p>
+<a class="btn" href="#projects">Zobacz moje projekty ↓</a>
+</div>
+<img class="hero-img" src="hero-portal.svg" alt="Grafika portalu">
 </div>
 
-<section class="container" id="about">
- <h2>O mnie</h2>
- <p class="intro">
-  Tutaj opowiem o sobie, swoich pasjach i zainteresowaniach.
-  To miejsce będę rozwijać i uzupełniać własnymi pomysłami.
- </p>
+<section id="about">
+<h2 class="section-title">O mnie</h2>
+<p class="about">Lubię odkrywać nowe technologie, eksperymentować z komputerami i tworzyć własne pomysły. Interesują mnie gry, programowanie i projekty, które można rozwijać krok po kroku. To portfolio będzie miejscem, w którym pokażę swoje postępy.</p>
 </section>
 
-<section class="container" id="projects">
- <h2>Moje projekty</h2>
- <div class="grid">
-  <article class="card">
-   <h3>Falkoria</h3>
-   <p>Autorska gra o budowaniu i rozwijaniu średniowiecznej osady.</p>
-   <div class="tag">GRA</div>
-  </article>
-  <article class="card">
-   <h3>Własne projekty</h3>
-   <p>Aplikacje, eksperymenty, skrypty i nowe pomysły.</p>
-   <div class="tag">TECHNOLOGIA</div>
-  </article>
-  <article class="card">
-   <h3>Modele i konstrukcje</h3>
-   <p>Modele, budowle i ciekawe konstrukcje.</p>
-   <div class="tag">KREATYWNOŚĆ</div>
-  </article>
- </div>
+<section id="projects">
+<h2 class="section-title">Moje projekty</h2>
+<p class="sub">Pomysły, które zamieniam w coś prawdziwego.</p>
+<div class="cards">
+<article class="card">
+<img src="falkoria.svg" alt="Falkoria">
+<span class="label">Gra komputerowa</span>
+<h3>Falkoria</h3>
+<p>Własny projekt gry o budowaniu średniowiecznej osady, mieszkańcach i przetrwaniu.</p>
+<a href="https://mcspeedpl.github.io/Falkoros/" target="_blank" rel="noopener">Zobacz projekt →</a>
+</article>
+<article class="card">
+<img src="tech-gaming.svg" alt="Technologie i gaming">
+<span class="label">Technologia</span>
+<h3>Komputery i gry</h3>
+<p>Sprzęt komputerowy, gry, testowanie rozwiązań i odkrywanie nowych możliwości.</p>
+</article>
+<article class="card">
+<img src="building.svg" alt="Budowanie i konstrukcje">
+<span class="label">Kreatywność</span>
+<h3>Konstrukcje i pomysły</h3>
+<p>Budowanie, projektowanie i eksperymentowanie z własnymi koncepcjami.</p>
+</article>
+</div>
 </section>
 
-<section class="container" id="interests">
- <h2>Zainteresowania</h2>
- <div class="grid">
-  <article class="card">
-   <h3>Gry</h3>
-   <p>Ulubione gry i odkrywanie nowych światów.</p>
-  </article>
-  <article class="card">
-   <h3>Technologia</h3>
-   <p>Komputery, sprzęt i nowe rozwiązania.</p>
-  </article>
-  <article class="card">
-   <h3>Tworzenie</h3>
-   <p>Pomysły, projekty i nauka przez budowanie.</p>
-  </article>
- </div>
+<section id="interests">
+<h2 class="section-title">Co mnie interesuje?</h2>
+<p class="sub">Obszary, które chcę poznawać i rozwijać.</p>
+<div class="skills">
+<span>🎮 Gry komputerowe</span>
+<span>💻 Technologie</span>
+<span>⚙️ Komputery</span>
+<span>🧠 Programowanie</span>
+<span>🏗️ Konstrukcje</span>
+<span>🚀 Nowe pomysły</span>
+</div>
+</section>
+
+<section id="contact">
+<div class="contact">
+<h2 class="section-title">To dopiero początek!</h2>
+<p class="sub">Portfolio będzie się rozwijać razem z moimi projektami. Wkrótce pojawią się tutaj kolejne realizacje.</p>
+<a class="btn" href="#start">Wróć na górę ↑</a>
+</div>
 </section>
 </main>
 
-<footer>
- Moje portfolio • Wersja początkowa
-</footer>
-
+<footer>© 2026 MCSPEED — Moje portfolio</footer>
 </body>
 </html>
