@@ -1,131 +1,622 @@
-
+Poprawiłem ścieżki do wszystkich grafik (hero-portal.svg, falkoria.svg, tech-gaming.svg, building.svg), tak aby pasowały dokładnie do układu plików w głównym katalogu repozytorium na GitHubie.
+Nie mam narzędzia do wygenerowania działającego, hostowanego linku podglądu na żywo w sieci — po wgraniu tego index.html do repozytorium na GitHubie (gdzie jest już plik CNAME), podgląd będzie dostępny bezpośrednio pod domeną mcspeed.pl (oraz pod adresem GitHub Pages repozytorium mcspeedpl, po włączeniu GitHub Pages w ustawieniach repozytorium). Jeśli chcesz sprawdzić stronę lokalnie na komputerze lub telefonie przed wrzuceniem na GitHuba, wystarczy otworzyć zapisany plik index.html dwuklikiem w przeglądarce (obok plików .svg).
+Gotowy index.html (grafiki w głównym katalogu)
 <!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b14">
-<title>MCSPEED — Portfolio</title>
+<meta name="theme-color" content="#070b14">
+<title>MCSPEED — Portfolio | Gry, Kod i Technologie</title>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#080b14;color:#edf3ff;font-family:Arial,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}
-header{position:sticky;top:0;z-index:10;background:#080b14ee;backdrop-filter:blur(15px);border-bottom:1px solid #202b40;padding:16px 7%;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:900;letter-spacing:2px;color:#55c8ff}
-nav{display:flex;gap:24px;font-size:14px;color:#b8c5da}
-nav a:hover{color:#55c8ff}
-.hero{min-height:570px;padding:90px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;background:radial-gradient(ellipse at 80% 40%,#12345b 0,transparent 55%)}
-.tag{color:#55c8ff;font-size:13px;letter-spacing:3px;text-transform:uppercase}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.05;margin:18px 0}
-h1 span{color:#55c8ff}
-.hero p{color:#aab8cf;max-width:540px;font-size:18px}
-.btn{display:inline-block;margin-top:22px;padding:13px 23px;border-radius:9px;background:#168bd5;color:white;font-weight:bold}
-.hero-img{width:100%;max-height:360px;object-fit:contain;filter:drop-shadow(0 15px 35px #168bd566)}
-section{padding:75px 8%}
-.section-title{font-size:32px;margin:0 0 12px}
-.sub{color:#9baac1;margin-bottom:32px}
-.about{max-width:800px;color:#bac7da;font-size:17px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.card{background:#101a2b;border:1px solid #24334d;border-radius:16px;padding:22px;transition:.2s}
-.card:hover{transform:translateY(-5px);border-color:#55c8ff}
-.card img{width:100%;height:155px;object-fit:contain;margin-bottom:15px}
-.card h3{margin:5px 0 8px}
-.card p{color:#aab8cf;font-size:14px}
-.label{display:inline-block;color:#55c8ff;background:#142b45;padding:5px 10px;border-radius:20px;font-size:12px}
-.skills{display:flex;flex-wrap:wrap;gap:12px}
-.skills span{padding:10px 16px;background:#111d30;border:1px solid #293b56;border-radius:9px;color:#c6d6ec}
-.contact{background:linear-gradient(120deg,#102b49,#10182a);border:1px solid #294666;border-radius:18px;padding:35px}
-footer{text-align:center;padding:30px;color:#71819a;border-top:1px solid #202b40;font-size:13px}
-@media(max-width:750px){
- header{padding:14px 5%;flex-wrap:wrap;gap:12px}
- nav{width:100%;overflow-x:auto;gap:19px;padding-bottom:5px}
- .hero{grid-template-columns:1fr;padding:65px 7%;text-align:center}
- .hero p{margin:auto}
- .hero-img{max-height:230px}
- section{padding:55px 7%}
- .cards{grid-template-columns:1fr}
- .card img{height:180px}
-}
+  :root {
+    --bg: #070b14;
+    --bg-card: #0e1626;
+    --bg-card-hover: #131e33;
+    --border: #1e2d47;
+    --accent: #38bdf8;
+    --accent-glow: rgba(56, 189, 248, 0.25);
+    --accent-secondary: #818cf8;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+    overflow-x: hidden;
+    background-image:
+      linear-gradient(to right, rgba(30, 45, 71, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 45, 71, 0.22) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Nawigacja */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(7, 11, 20, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 15px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .logo span { color: var(--accent); }
+  .logo-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+  }
+
+  nav { display: flex; gap: 26px; font-size: 14px; font-weight: 500; color: var(--text-muted); }
+  nav a { position: relative; padding: 4px 0; transition: color 0.2s; }
+  nav a:hover { color: var(--accent); }
+  nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; width: 0; height: 2px;
+    background: var(--accent);
+    transition: width 0.25s ease;
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* Hero */
+  .hero {
+    min-height: calc(100vh - 65px);
+    max-height: 820px;
+    padding: 60px 8%;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 48px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 15%; right: 10%;
+    width: 420px; height: 420px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+    filter: blur(40px);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 6px 14px;
+    border-radius: 999px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.06;
+    margin: 20px 0;
+    letter-spacing: -1.5px;
+    font-weight: 800;
+  }
+
+  h1 span {
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    color: var(--text-muted);
+    max-width: 540px;
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: #fff;
+    font-weight: 600;
+    font-size: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 25px rgba(2, 132, 199, 0.35);
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.45);
+  }
+
+  .btn-secondary {
+    background: rgba(14, 22, 38, 0.85);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    color: var(--text-main);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .hero-img-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .hero-img {
+    width: 100%;
+    max-width: 420px;
+    max-height: 380px;
+    object-fit: contain;
+    filter: drop-shadow(0 20px 40px rgba(56, 189, 248, 0.28));
+    animation: float 5s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-14px); }
+  }
+
+  /* Sekcje */
+  section { padding: 85px 8%; max-width: 1360px; margin: 0 auto; }
+
+  .section-head { margin-bottom: 38px; }
+  .section-tag {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .section-title { font-size: clamp(28px, 4vw, 38px); margin: 6px 0 10px; letter-spacing: -0.5px; }
+  .sub { color: var(--text-muted); margin: 0; font-size: 16px; }
+
+  /* O mnie — siatka 2 kolumny */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .about-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px;
+    color: #cbd5e1;
+    font-size: 16.5px;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .stat-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .stat-val {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .stat-lbl { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+  /* Karty projektów */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(350px circle at var(--x, 50%) var(--y, 50%), rgba(56, 189, 248, 0.12), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .card:hover::before { opacity: 1; }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(56, 189, 248, 0.6);
+    background: var(--bg-card-hover);
+  }
+
+  .card.featured {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 10px 35px rgba(2, 132, 199, 0.12);
+  }
+
+  .card-img-box {
+    background: rgba(7, 11, 20, 0.6);
+    border: 1px solid rgba(30, 45, 71, 0.7);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 170px;
+  }
+
+  .card img {
+    width: 100%;
+    height: 135px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+
+  .card:hover img { transform: scale(1.06); }
+
+  .card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .label {
+    font-family: var(--font-mono);
+    color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .status-live {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #4ade80;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .status-live::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #4ade80;
+  }
+
+  .card h3 { margin: 4px 0 8px; font-size: 20px; }
+  .card p { color: var(--text-muted); font-size: 14.5px; margin: 0 0 18px; flex-grow: 1; }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: auto;
+  }
+
+  .card-link:hover { text-decoration: underline; }
+
+  /* Zainteresowania */
+  .skills {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+  }
+
+  .skill-pill {
+    padding: 15px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: #e2e8f0;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .skill-pill:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  /* Kontakt / CTA */
+  .contact {
+    background: linear-gradient(135deg, #0f2542 0%, #0d1526 100%);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 22px;
+    padding: 42px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .contact-text { max-width: 580px; }
+  .contact-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  footer {
+    text-align: center;
+    padding: 32px 20px;
+    color: #64748b;
+    border-top: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+
+  /* Animacja pojawiania się */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; text-align: center; min-height: auto; padding-top: 50px; }
+    .hero p { margin: 0 auto 26px; }
+    .hero-actions { justify-content: center; }
+    .about-grid { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 14px 5%; flex-wrap: wrap; gap: 10px; }
+    nav { width: 100%; justify-content: space-between; gap: 10px; font-size: 13px; }
+    section { padding: 60px 6%; }
+    .contact { padding: 28px 22px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
-<a class="logo" href="#start">MCSPEED<span>.</span></a>
-<nav>
-<a href="#start">Start</a>
-<a href="#about">O mnie</a>
-<a href="#projects">Projekty</a>
-<a href="#interests">Zainteresowania</a>
-<a href="#contact">Kontakt</a>
-</nav>
+  <a class="logo" href="#start">
+    <span class="logo-dot"></span>MCSPEED<span>.PL</span>
+  </a>
+  <nav>
+    <a href="#start">Start</a>
+    <a href="#about">O mnie</a>
+    <a href="#projects">Projekty</a>
+    <a href="#interests">Zainteresowania</a>
+    <a href="#contact">Kontakt</a>
+  </nav>
 </header>
 
 <main>
-<div class="hero" id="start">
-<div>
-<div class="tag">Moje miejsce w sieci</div>
-<h1>Witaj na<br>mojej <span>stronie.</span></h1>
-<p>Jestem pasjonatem technologii, gier i tworzenia własnych projektów. Tutaj pokazuję, nad czym pracuję i co mnie inspiruje.</p>
-<a class="btn" href="#projects">Zobacz moje projekty ↓</a>
-</div>
-<img class="hero-img" src="hero-portal.svg" alt="Grafika portalu">
-</div>
+  <div class="hero" id="start">
+    <div>
+      <div class="badge">// Portfolio &amp; Gamedev</div>
+      <h1>Cześć, tu<br><span>MCSPEED.</span></h1>
+      <p>Tworzę własne gry, testuję sprzęt komputerowy i buduję projekty krok po kroku. Zobacz, nad czym aktualnie pracuję.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#projects">Zobacz projekty ↓</a>
+        <a class="btn btn-secondary" href="https://mcspeedpl.github.io/Falkoros/" target="_blank" rel="noopener">Zagraj w Falkorię ↗</a>
+      </div>
+    </div>
+    <div class="hero-img-wrap">
+      <img class="hero-img" src="hero-portal.svg" alt="Grafika portalu MCSPEED">
+    </div>
+  </div>
 
-<section id="about">
-<h2 class="section-title">O mnie</h2>
-<p class="about">Lubię odkrywać nowe technologie, eksperymentować z komputerami i tworzyć własne pomysły. Interesują mnie gry, programowanie i projekty, które można rozwijać krok po kroku. To portfolio będzie miejscem, w którym pokażę swoje postępy.</p>
-</section>
+  <section id="about" class="reveal">
+    <div class="section-head">
+      <div class="section-tag">01. Kim jestem</div>
+      <h2 class="section-title">O mnie</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-box">
+        <p style="margin-top:0">Lubię odkrywać nowe technologie, eksperymentować ze sprzętem komputerowym i zamieniać własne pomysły w działające projekty. Najwięcej frajdy daje mi tworzenie gier i sprawdzanie, jak różne mechaniki działają w praktyce.</p>
+        <p style="margin-bottom:0">Ta strona to moje centrum dowodzenia w sieci — dokumentuję tu postępy nad grą <strong>Falkoria</strong> oraz inne rzeczy, które buduję i testuję.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-val">Gamedev</div>
+          <div class="stat-lbl">Główny kierunek rozwoju</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">Falkoria</div>
+          <div class="stat-lbl">Autorska gra w budowie</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">Hardware</div>
+          <div class="stat-lbl">Testy i składanie PC</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-val">2026</div>
+          <div class="stat-lbl">Kolejne projekty w drodze</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<section id="projects">
-<h2 class="section-title">Moje projekty</h2>
-<p class="sub">Pomysły, które zamieniam w coś prawdziwego.</p>
-<div class="cards">
-<article class="card">
-<img src="falkoria.svg" alt="Falkoria">
-<span class="label">Gra komputerowa</span>
-<h3>Falkoria</h3>
-<p>Własny projekt gry o budowaniu średniowiecznej osady, mieszkańcach i przetrwaniu.</p>
-<a href="https://mcspeedpl.github.io/Falkoros/" target="_blank" rel="noopener">Zobacz projekt →</a>
-</article>
-<article class="card">
-<img src="tech-gaming.svg" alt="Technologie i gaming">
-<span class="label">Technologia</span>
-<h3>Komputery i gry</h3>
-<p>Sprzęt komputerowy, gry, testowanie rozwiązań i odkrywanie nowych możliwości.</p>
-</article>
-<article class="card">
-<img src="building.svg" alt="Budowanie i konstrukcje">
-<span class="label">Kreatywność</span>
-<h3>Konstrukcje i pomysły</h3>
-<p>Budowanie, projektowanie i eksperymentowanie z własnymi koncepcjami.</p>
-</article>
-</div>
-</section>
+  <section id="projects" class="reveal">
+    <div class="section-head">
+      <div class="section-tag">02. Realizacje</div>
+      <h2 class="section-title">Moje projekty</h2>
+      <p class="sub">Pomysły, które zamieniam w coś prawdziwego.</p>
+    </div>
 
-<section id="interests">
-<h2 class="section-title">Co mnie interesuje?</h2>
-<p class="sub">Obszary, które chcę poznawać i rozwijać.</p>
-<div class="skills">
-<span>🎮 Gry komputerowe</span>
-<span>💻 Technologie</span>
-<span>⚙️ Komputery</span>
-<span>🧠 Programowanie</span>
-<span>🏗️ Konstrukcje</span>
-<span>🚀 Nowe pomysły</span>
-</div>
-</section>
+    <div class="cards">
+      <article class="card featured">
+        <div class="card-img-box">
+          <img src="falkoria.svg" alt="Falkoria — gra strategiczna">
+        </div>
+        <div class="card-meta">
+          <span class="label">Gra komputerowa</span>
+          <span class="status-live">Demo online</span>
+        </div>
+        <h3>Falkoria</h3>
+        <p>Własny projekt gry o budowaniu średniowiecznej osady, zarządzaniu mieszkańcami, surowcami i przetrwaniu.</p>
+        <a class="card-link" href="https://mcspeedpl.github.io/Falkoros/" target="_blank" rel="noopener">Uruchom wersję testową →</a>
+      </article>
 
-<section id="contact">
-<div class="contact">
-<h2 class="section-title">To dopiero początek!</h2>
-<p class="sub">Portfolio będzie się rozwijać razem z moimi projektami. Wkrótce pojawią się tutaj kolejne realizacje.</p>
-<a class="btn" href="#start">Wróć na górę ↑</a>
-</div>
-</section>
+      <article class="card">
+        <div class="card-img-box">
+          <img src="tech-gaming.svg" alt="Technologie i gaming">
+        </div>
+        <div class="card-meta">
+          <span class="label">Technologia</span>
+        </div>
+        <h3>Komputery i gaming</h3>
+        <p>Konfiguracja sprzętu, modyfikacje gier, optymalizacja wydajności oraz testowanie nowych rozwiązań.</p>
+        <span class="card-link" style="color: var(--text-muted); cursor: default;">W trakcie rozwoju</span>
+      </article>
+
+      <article class="card">
+        <div class="card-img-box">
+          <img src="building.svg" alt="Budowanie i konstrukcje">
+        </div>
+        <div class="card-meta">
+          <span class="label">Kreatywność</span>
+        </div>
+        <h3>Konstrukcje i pomysły</h3>
+        <p>Projektowanie światów, budowanie własnych mechanik i eksperymentowanie z nowymi koncepcjami.</p>
+        <span class="card-link" style="color: var(--text-muted); cursor: default;">Kolejne wpisy wkrótce</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="interests" class="reveal">
+    <div class="section-head">
+      <div class="section-tag">03. Zajawki</div>
+      <h2 class="section-title">Co mnie interesuje?</h2>
+      <p class="sub">Obszary, które stale poznaję i rozwijam.</p>
+    </div>
+    <div class="skills">
+      <div class="skill-pill">🎮 Gry komputerowe</div>
+      <div class="skill-pill">💻 Nowe technologie</div>
+      <div class="skill-pill">⚙️ Sprzęt i podzespoły PC</div>
+      <div class="skill-pill">🧠 Programowanie</div>
+      <div class="skill-pill">🏗️ Budowanie i projektowanie</div>
+      <div class="skill-pill">🚀 Tworzenie własnych gier</div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact">
+      <div class="contact-text">
+        <div class="section-tag" style="margin-bottom:6px">04. Bądźmy w kontakcie</div>
+        <h2 class="section-title" style="margin-top:0">To dopiero początek!</h2>
+        <p class="sub">Portfolio rośnie razem z moimi projektami. Możesz sprawdzić mój kod na GitHubie albo skopiować nick, żeby złapać mnie w sieci.</p>
+      </div>
+      <div class="contact-buttons">
+        <a class="btn" href="https://github.com/mcspeedpl" target="_blank" rel="noopener">GitHub (mcspeedpl) ↗</a>
+        <button class="btn btn-secondary" id="copyNick" type="button">Skopiuj nick: MCSPEED</button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer>© 2026 MCSPEED — Moje portfolio</footer>
+<footer>© 2026 MCSPEED.PL — Portfolio Stasia</footer>
+
+<script>
+  // Efekt poświaty podążającej za kursorem na kartach
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('mousemove', e => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--y', `${e.clientY - rect.top}px`);
+    });
+  });
+
+  // Płynne pojawianie się sekcji podczas przewijania
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Przycisk kopiowania nicku
+  const copyBtn = document.getElementById('copyNick');
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText('MCSPEED').then(() => {
+      const original = copyBtn.textContent;
+      copyBtn.textContent = '✓ Skopiowano: MCSPEED';
+      setTimeout(() => { copyBtn.textContent = original; }, 2000);
+    });
+  });
+</script>
 </body>
 </html>
+
