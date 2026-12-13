@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moje Portfolio</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#050b13;color:#f4f8fc;
+ font-family:Arial,sans-serif;line-height:1.6
+}
+header{
+ position:sticky;top:0;background:#07111fee;
+ border-bottom:1px solid #16415b;padding:18px 5%;
+ z-index:10;display:flex;justify-content:space-between;
+ align-items:center;gap:15px;flex-wrap:wrap
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:3px}
+.logo span,h1 span{color:#00cfff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+nav a:hover{color:#00cfff}
+.container{width:90%;max-width:1100px;margin:auto}
+.hero{
+ min-height:470px;display:grid;
+ grid-template-columns:1.1fr .9fr;
+ gap:35px;align-items:center;padding:65px 0
+}
+.small{color:#00cfff;letter-spacing:3px;font-weight:bold}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.1;margin:15px 0}
+.intro{font-size:19px;color:#b9c9d8}
+.visual{
+ min-height:280px;border:1px solid #00a8d4;
+ border-radius:25px;display:grid;place-items:center;
+ background:linear-gradient(145deg,#10334e,#07111d);
+ box-shadow:0 0 35px #00cfff22
+}
+.visual strong{font-size:35px;color:#00cfff;letter-spacing:5px}
+.button{
+ display:inline-block;padding:12px 22px;margin-top:18px;
+ border-radius:10px;background:#00cfff;color:#00121b;
+ font-weight:bold;text-decoration:none
+}
+section{padding:45px 0}
+h2{font-size:30px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{
+ background:#0b1927;border:1px solid #17415b;
+ border-radius:17px;padding:24px
+}
+.card h3{margin-top:0}
+.card p{color:#b9c9d8}
+.tag{color:#00cfff;font-size:13px;font-weight:bold;letter-spacing:2px}
+footer{
+ text-align:center;padding:30px;border-top:1px solid #16415b;
+ color:#9eb0c0;margin-top:30px
+}
+@media(max-width:700px){
+ header{align-items:flex-start;flex-direction:column}
+ nav{gap:12px;font-size:14px}
+ .hero{grid-template-columns:1fr;padding:40px 0}
+ .visual{min-height:200px}
+ .grid{grid-template-columns:1fr}
+ section{padding:30px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">MC<span>SPEED</span></div>
+ <nav>
+  <a href="#start">Start</a>
+  <a href="#about">O mnie</a>
+  <a href="#projects">Projekty</a>
+  <a href="#interests">Zainteresowania</a>
+ </nav>
+</header>
+
+<main>
+<div class="container hero" id="start">
+ <div>
+  <div class="small">MOJE MIEJSCE W SIECI</div>
+  <h1>Cześć!<br>Witaj na mojej <span>stronie.</span></h1>
+  <p class="intro">
+   To moje portfolio. Znajdziesz tutaj moje projekty,
+   zainteresowania, pomysły i rzeczy, które tworzę.
+  </p>
+  <a class="button" href="#projects">Zobacz projekty</a>
+ </div>
+ <div class="visual"><strong>PORTFOLIO</strong></div>
+</div>
+
+<section class="container" id="about">
+ <h2>O mnie</h2>
+ <p class="intro">
+  Tutaj opowiem o sobie, swoich pasjach i zainteresowaniach.
+  To miejsce będę rozwijać i uzupełniać własnymi pomysłami.
+ </p>
+</section>
+
+<section class="container" id="projects">
+ <h2>Moje projekty</h2>
+ <div class="grid">
+  <article class="card">
+   <h3>Falkoria</h3>
+   <p>Autorska gra o budowaniu i rozwijaniu średniowiecznej osady.</p>
+   <div class="tag">GRA</div>
+  </article>
+  <article class="card">
+   <h3>Własne projekty</h3>
+   <p>Aplikacje, eksperymenty, skrypty i nowe pomysły.</p>
+   <div class="tag">TECHNOLOGIA</div>
+  </article>
+  <article class="card">
+   <h3>Modele i konstrukcje</h3>
+   <p>Modele, budowle i ciekawe konstrukcje.</p>
+   <div class="tag">KREATYWNOŚĆ</div>
+  </article>
+ </div>
+</section>
+
+<section class="container" id="interests">
+ <h2>Zainteresowania</h2>
+ <div class="grid">
+  <article class="card">
+   <h3>Gry</h3>
+   <p>Ulubione gry i odkrywanie nowych światów.</p>
+  </article>
+  <article class="card">
+   <h3>Technologia</h3>
+   <p>Komputery, sprzęt i nowe rozwiązania.</p>
+  </article>
+  <article class="card">
+   <h3>Tworzenie</h3>
+   <p>Pomysły, projekty i nauka przez budowanie.</p>
+  </article>
+ </div>
+</section>
+</main>
+
+<footer>
+ Moje portfolio • Wersja początkowa
+</footer>
+
+</body>
+</html>
