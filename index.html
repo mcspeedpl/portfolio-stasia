@@ -859,7 +859,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);background:rgba(3,7,18,.
         <button class="btn primary" type="submit">📡 Kopiuj transmisję</button>
         <button class="btn ghost" type="button" id="downloadMsg">Pobierz jako plik</button>
       </div>
-      <p class="mono" style="color:var(--dim);font-size:.8rem;margin-top:14px" id="contactHint">Wiadomość przygotujesz tutaj, a wyślesz dowolnym kanałem.</p>
+      <p class="mono" style="color:var(--dim);font-size:.8rem;margin-top:14px" id="contactHint">Wiadomość zostaje na Twoim urządzeniu. Skopiuj lub pobierz ją — strona jej nie wysyła.</p>
     </form>
   </div>
 </div></section>
@@ -1981,6 +1981,7 @@ document.addEventListener("keydown",function(e){
 
 /* ================= AIM TEST ================= */
 var aim={active:false,count:0,times:[],shownAt:0,best:store.get("aimBest",null)};
+$("#aimBest").textContent=aim.best?Math.round(aim.best)+" ms":"—";
 var arena=$("#aimArena"), aimMsg=$("#aimMsg");
 function aimRank(avg){
   if(avg<380) return "🏆 Pilot myśliwca — refleks nadświetlny!";
@@ -2042,6 +2043,17 @@ var tools=[
 var colony={metal:120,crystal:40,tool:"habitat",cells:[],storms:0};
 var board=$("#builderBoard"), toolsBox=$("#builderTools");
 for(var ci=0;ci<48;ci++) colony.cells.push(null);
+function saveColony(){
+  store.set("colony_v1",{metal:colony.metal,crystal:colony.crystal,tool:colony.tool,cells:colony.cells,storms:colony.storms});
+}
+var savedColony=store.get("colony_v1",null);
+if(savedColony&&Array.isArray(savedColony.cells)&&savedColony.cells.length===48){
+  colony.metal=Math.max(0,Number(savedColony.metal)||0);
+  colony.crystal=Math.max(0,Number(savedColony.crystal)||0);
+  colony.storms=Math.max(0,Number(savedColony.storms)||0);
+  colony.cells=savedColony.cells.map(function(id){return tools.some(function(t){return t.id===id&&id!==\"demolish\";})?id:null;});
+  colony.tool=tools.some(function(t){return t.id===savedColony.tool;})?savedColony.tool:\"habitat\";
+}
 tools.forEach(function(t){
   var b=document.createElement("button");
   b.type="button"; b.className="tool"+(t.id===colony.tool?" sel":"");
@@ -2119,6 +2131,7 @@ for(var bi=0;bi<48;bi++){
            s.food<0?"⚠️ Żywności brakuje — potrzebna szklarnia!":
            "Kolonia działa stabilnie. Wynik: "+s.score+" pkt.");
       }
+      saveColony();
       renderColony();
     });
     board.appendChild(cell);
@@ -2133,6 +2146,7 @@ $("#stormBtn").addEventListener("click",function(){
   setTimeout(function(){document.body.classList.remove("warping")},900);
   if(s.buildings===0){
     msg.textContent="☄️ Meteory spadły na pustą planetę. Najpierw zbuduj kolonię!";
+    saveColony();
     return;
   }
   var power=26+colony.storms*14;
@@ -2162,13 +2176,14 @@ $("#stormBtn").addEventListener("click",function(){
     sfx("boom");
     if(mined) colony.crystal+=0;
   }
+  saveColony();
   renderColony();
 });
 $("#builderReset").addEventListener("click",function(){
   colony.metal=120; colony.crystal=40; colony.storms=0;
   colony.cells=colony.cells.map(function(){return null});
   $("#builderMsg").textContent="🌍 Nowa planeta odkryta! Surowce startowe na pokładzie. Buduj od nowa, kapitanie.";
-  sfx("good"); renderColony();
+  sfx("good"); saveColony(); renderColony();
 });
 
 /* ================= TRAINING ================= */
@@ -2312,7 +2327,7 @@ var quizData=[
  {q:"Co jest najważniejsze przed treningiem siłowym?",a:["Energetyk","Rozgrzewka","Nowe buty","Głośna muzyka"],ok:1,why:"Rozgrzewka przygotowuje mięśnie i stawy — kapitan zawsze się rozgrzewa."},
  {q:"Co jest najważniejsze na strzelnicy?",a:["Szybkość","Bezpieczeństwo i polecenia instruktora","Głośne okrzyki","Zdjęcia na pamiątkę"],ok:1,why:"Na strzelnicy rządzą zasady bezpieczeństwa i instruktor — Staś strzelał tam z prawdziwego Glocka właśnie pod jego okiem."}
 ];
-var quiz={idx:0,score:0,answered:false};
+var quiz={idx:0,score:0,answered:false,finished:false};
 function renderQuiz(){
   var item=quizData[quiz.idx];
   $("#quizStep").textContent=(quiz.idx+1)+" / "+quizData.length;
@@ -2348,6 +2363,10 @@ function renderQuiz(){
   });
 }
 $("#quizNext").addEventListener("click",function(){
+  if(quiz.finished){
+    quiz.finished=false; quiz.idx=0; quiz.score=0;
+    renderQuiz(); sfx("click"); return;
+  }
   if(quiz.idx<quizData.length-1){
     quiz.idx++; renderQuiz(); sfx("click");
   }else{
@@ -2361,8 +2380,7 @@ $("#quizNext").addEventListener("click",function(){
     this.disabled=false;
     sfx("level");
     addXp(10+quiz.score*4,"quiz galaktyczny: "+quiz.score+"/"+quizData.length);
-    quiz.idx=0; quiz.score=0;
-    this.onclick=function(){this.onclick=null;renderQuiz();};
+    quiz.finished=true;
   }
 });
 renderQuiz();
@@ -2437,9 +2455,9 @@ $("#contactForm").addEventListener("submit",function(e){
     toast("✏️ Najpierw wpisz treść transmisji, pilocie.");
     $("#cMsg").focus(); sfx("bad"); return;
   }
-  copyText(buildMessage(),"📡 Transmisja skopiowana! Wklej ją w dowolnym komunikatorze.");
-  $("#contactHint").textContent="Gotowe — wiadomość jest w schowku. Wyślij ją kapitanowi dowolnym kanałem.";
-  addXp(8,"nadano transmisję do bazy");
+  copyText(buildMessage(),"📋 Skopiowano lokalnie. Wiadomość nie została wysłana.");
+  $("#contactHint").textContent="Skopiowano na Twoim urządzeniu. Aby ją wysłać, wklej ją samodzielnie w wybranym komunikatorze.";
+  addXp(8,"przygotowano wiadomość");
 });
 $("#downloadMsg").addEventListener("click",function(){
   if(!$("#cMsg").value.trim()){
