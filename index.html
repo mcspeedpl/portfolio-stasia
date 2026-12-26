@@ -2051,8 +2051,8 @@ if(savedColony&&Array.isArray(savedColony.cells)&&savedColony.cells.length===48)
   colony.metal=Math.max(0,Number(savedColony.metal)||0);
   colony.crystal=Math.max(0,Number(savedColony.crystal)||0);
   colony.storms=Math.max(0,Number(savedColony.storms)||0);
-  colony.cells=savedColony.cells.map(function(id){return tools.some(function(t){return t.id===id&&id!==\"demolish\";})?id:null;});
-  colony.tool=tools.some(function(t){return t.id===savedColony.tool;})?savedColony.tool:\"habitat\";
+  colony.cells=savedColony.cells.map(function(id){return tools.some(function(t){return t.id===id&&id!=="demolish";})?id:null;});
+  colony.tool=tools.some(function(t){return t.id===savedColony.tool;})?savedColony.tool:"habitat";
 }
 tools.forEach(function(t){
   var b=document.createElement("button");
